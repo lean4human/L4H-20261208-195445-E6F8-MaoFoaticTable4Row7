@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-195445-E6F8-MaoFoaticTable4Row7",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Write $A(\\pi)=[\\pi(1)=1]$ and $B(\\pi)=[\\pi(N)=N]$, where brackets denote integer-valued indicators. The Foata bijection $F$ writes each cycle with its largest element first, orders the cycles by increasing largest element, and erases the parentheses to obtain a permutation in one-line notation. Include singleton cycles. The inverse $F^{-1}$ starts a new cycle at each left-to-right maximum.\n\nIn one-line notation let $C$ complement values by $a\\mapsto N+1-a$, let $R$ reverse positions, and let $I$ invert the permutation. Put $Q^2=C\\circ R$, $D=Q^2\\circ I$, and $\\tau=I\\circ F^{-1}\\circ D\\circ F$.\n\nTable 4, row 7 proposes the telescoping function $f=A$ with mesicity constant $c=0$. Prove the following pointwise identity for every such $N$ and $\\pi$.\n\n$$\nA(\\pi)-B(\\pi)=A(\\pi)-A(\\tau(\\pi)).\n$$",
+          "title": "Mao, Foatic Homomesy, Table 4 row 7 on rotated inverse–inversion",
+          "value": "The first fixed-point indicator supplies an explicit pointwise telescoping function. Summing the identity around a rotated inverse–inversion orbit gives zero for the average difference of the endpoint indicators."
+        },
+        "zh": {
+          "statement": "令 $A(\\pi)=[\\pi(1)=1]$、$B(\\pi)=[\\pi(N)=N]$，方括号表示整数值指示函数。Foata 双射 $F$ 把每个循环的最大元素放在该循环首位，按最大元素递增排列各循环，再去掉括号，得到单行记号的排列。其中包括单元素循环。逆映射 $F^{-1}$ 在单行记号中每个从左到右的新最大值处开启一个循环。\n\n设 $C$ 对单行记号中的值作补映射 $a\\mapsto N+1-a$，$R$ 反转位置次序，$I$ 取逆排列。令 $Q^2=C\\circ R$、$D=Q^2\\circ I$、$\\tau=I\\circ F^{-1}\\circ D\\circ F$。\n\n表 4 第 7 行提出望远镜函数 $f=A$，轨道平均常数为 $c=0$。证明对每个上述 $N$ 和 $\\pi$，下式逐点成立。\n\n$$\nA(\\pi)-B(\\pi)=A(\\pi)-A(\\tau(\\pi)).\n$$",
+          "title": "Mao《Foatic Homomesy》表 4 第 7 行的旋转取逆–取逆作用猜想",
+          "value": "首位不动点指示函数给出了一个显式的逐点望远镜函数。沿旋转取逆–取逆作用的一条轨道求和，得到两端不动点指示函数之差的轨道平均值为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "arXiv:2610.40882v1, §7, p. 36, Table 4, row 7 (D−I, f = fix₁, c = 0).",
+        "path": "README.md",
+        "prior_credit": "Peter Mao lists the main identity as a conjecture. In the same version, Lemma 5.23 proves that B(π) is the indicator that the first value of C(U(π)) is N, where U = F⁻¹ ∘ D ∘ F. This indicator equals A(U(π)) and equals A(I(U(π))) because inversion preserves fixed points. Substitution gives the row 7 identity. For the caption, Lemma 5.25 likewise gives A(π) = B(U(π)) = B(I(U(π))) since reversal puts the last value first. TrureTuring contributors formalized both complete identities as MaoFoaticTableFour.table4_row7 and MaoFoaticTableFour.table4_row7_alternate.",
+        "revision": "a6e4912e9e0187df8b01f65ad4260775bd15d766",
+        "sha256": "cc92daf8e85261800a73295b34a17141d1289fd43f7b3e59c780d37829ec72ff"
+      },
+      "state": "preparing",
+      "target_digest": "b11b28f227fcce4701320b4b9e1087437905de1efadb2424dd900bc0e3fbd54c"
+    }
+  }
 }
