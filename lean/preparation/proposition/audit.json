@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 1 the sole permutation fixes its only label. Both endpoint indicators are one, and both sides are zero.",
+      "clause": "positive-symmetric-groups",
+      "conclusion": "The target gives a pointwise equation at every input.",
+      "definitions": "Lean index and value j represent paper label j + 1.",
+      "dependencies": "Mao, Definitions 2.8 and 2.11, and Table 4 with its caption.",
+      "hypotheses": "The endpoint indicators require positive size. The permutation type imposes bijectivity.",
+      "nonvacuity": "At N = 3 the permutation [1,3,2] has A = 1 and B = 0. The action sends it to [2,1,3], so its first fixed-point indicator is zero.",
+      "quantifiers": "Every natural n and every permutation of Fin (n + 1), corresponding to every positive paper size N and every permutation of its N labels.",
+      "scope_and_credit": "Peter Mao proposed the identity for general size in arXiv:2610.40882v1. The caption documents finite checks, and the target quantifies over arbitrary positive size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the sole permutation fixes its only label. Both endpoint indicators are one, and both sides are zero.",
+      "clause": "signed-fixed-point-indicators",
+      "conclusion": "The difference is the first indicator minus the last, using signed integer subtraction.",
+      "definitions": "MaoFoaticRow7.fix is if p x = x then 1 else 0 in ℤ. The endpoints are 0 and Fin.last n.",
+      "dependencies": "Mao, Definition 2.8 and Table 4, row 7.",
+      "hypotheses": "Positive size supplies both indices. Every fixed point is tested by equality.",
+      "nonvacuity": "At N = 3 the two indicators can differ, and [2,1,3] gives the value −1 for their difference.",
+      "quantifiers": "Both indicators are evaluated on the given permutation p. The same first indicator is evaluated on the action image on the right.",
+      "scope_and_credit": "Mao distinguishes the two fixed-point indicators from the total fixed-point count used in Theorem 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fixed point contributes the singleton word [x], including the sole label at N = 1.",
+      "clause": "canonical-foata-bijection",
+      "conclusion": "The compiled bridge proves that the canonical word is the one-line listing of the upstream forward permutation and that invFun of the forward map is the upstream inverse on every permutation.",
+      "definitions": "The filtered representatives are exactly the maxima of SameCycle classes. The sorted singleton and toList words of those cycles form one canonical word. List.ofFn reads one-line values in position order.",
+      "dependencies": "Mao, Definitions 2.4 and 2.9. The fixed upstream MaoFoatic.foata equivalence and foataForward_foataInverse certify the inverse used by the submitted bridge.",
+      "hypotheses": "Finiteness supplies one maximum for each cycle, and the cycles partition the indices.",
+      "nonvacuity": "For [1,3,2], the cycles (1)(3,2) flatten to [1,3,2]. It splits back at the leading 1 and 3.",
+      "quantifiers": "The forward and inverse maps are defined for each positive size.",
+      "scope_and_credit": "The paper uses the classical Foata bijection. TrureTuring supplies the verifiable Lean construction used in the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The operations each preserve the sole permutation at N = 1.",
+      "clause": "rotated-inverse-then-inversion",
+      "conclusion": "The action is exactly I ∘ F⁻¹ ∘ D ∘ F, as also proved by MaoFoaticRow7.action_eq against the fixed upstream definition.",
+      "definitions": "Precomposition by Fin.revPerm reverses positions. Postcomposition complements values. Equiv.symm supplies the inner inversion inside D and the final inversion after the Foata inverse.",
+      "dependencies": "Mao, Definitions 2.10 and 2.11, and Table 4, row 7.",
+      "hypotheses": "All operations are bijections and use the same indexing convention.",
+      "nonvacuity": "At N = 3 the permutation [1,3,2] has A = 1 and B = 0. The action sends it to [2,1,3], so its first fixed-point indicator is zero.",
+      "quantifiers": "The action takes any input permutation and returns a permutation of the same size.",
+      "scope_and_credit": "The ordered action is the one stated by Mao in row 7. Row 6 gives its inverse, and conjugation by I preserves both indicators and transports the row 7 identity to row 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the sole permutation fixes its only label. Both endpoint indicators are one, and both sides are zero.",
+      "clause": "row-seven-pointwise-equation",
+      "conclusion": "A(π) − B(π) = A(π) − A(τ(π)). Summation over an orbit gives the recorded zero average.",
+      "definitions": "Write A and B for the first and last fixed-point indicators, respectively. The proposed function f is A.",
+      "dependencies": "In Lemma 5.23, set U = F⁻¹ ∘ D ∘ F. Its first equality yields B(π) = [C(U(π))(1) = N] = A(U(π)) = A(I(U(π))).",
+      "hypotheses": "The statistic, function, and action are evaluated at the same positive size.",
+      "nonvacuity": "At N = 3 the permutation [1,3,2] has A = 1 and B = 0. The action sends it to [2,1,3], so its first fixed-point indicator is zero.",
+      "quantifiers": "The equation holds separately for every permutation of every positive size.",
+      "scope_and_credit": "Peter Mao posed row 7 and proved the needed endpoint law in the same version. The caption supplies a second choice f = −B, which follows from Lemma 5.25 and has its own formally verified declaration. TrureTuring contributors formalized both choices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17a6a2b94dfb65a8a1f1e98f0bdeaad7ab73de05ee312b416015b9fd781e726c",
+  "repository": "lean4human/L4H-20261208-195445-E6F8-MaoFoaticTable4Row7",
+  "reviewer_operation": "site-review-3q_EoqY6O646h4EAwRTsYSylvFzJXLhIyJOPsoaYqm8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, bilingual publication and Target.lean agree with the signed, pointwise row 7 equation in Mao’s fixed v1. They include all positive sizes, every permutation, the canonical cycles and their inverse, the ordered D−I action and the specified witness f = A. Mao’s first equality of Lemma 5.23 supplies exactly the endpoint equality needed to derive the full row, supporting the written-result registration. The Lean solution independently compiles against the frozen target and the pinned upstream theorem. The alternate caption function is labelled as additional evidence.",
+  "source_digest": "cc92daf8e85261800a73295b34a17141d1289fd43f7b3e59c780d37829ec72ff",
+  "target_id": "proposition"
+}

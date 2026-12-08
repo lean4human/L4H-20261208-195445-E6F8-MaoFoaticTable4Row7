@@ -24,6 +24,30 @@
           "value": "首位不动点指示函数给出了一个显式的逐点望远镜函数。沿旋转取逆–取逆作用的一条轨道求和，得到两端不动点指示函数之差的轨道平均值为零。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 1 the sole permutation fixes its only label. Both endpoint indicators are one, and both sides are zero.",
+        "correspondence": {
+          "conclusion": "The target states s(π) = A(π) − A(τ(π)) with s = A − B, τ = I ∘ F⁻¹ ∘ D ∘ F, and c = 0.",
+          "correspondence": "Fin endpoints 0 and Fin.last n encode the first and last paper labels. The individually verified Foata and inverse Foata definitions, rotations and inversions compose in the same order.",
+          "definitions": "Definitions 2.4 and 2.8–2.11 give canonical cycles, signed differences of indicators, the Foata bijection, dihedral maps and the order of the Foatic action.",
+          "hypotheses": "N is a positive integer and π is an arbitrary permutation of {1,…,N}. Lean writes N = n + 1.",
+          "reviewer": "site-review-3q_EoqY6O646h4EAwRTsYSylvFzJXLhIyJOPsoaYqm8",
+          "scope": "The registered proposition covers row 7’s displayed function f = A. The caption also proposes f = −B, which has its own verified proof. The general literature result justifying written-result is the first equality of Lemma 5.23.",
+          "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7, p. 36, Table 4, row 7. https://arxiv.org/html/2610.40882v1#S7.T4.3.8"
+        },
+        "dependencies": "The frozen target imports Mathlib. The tested solution imports the proof at pinned TrureTuring revision 0f32282effa807a75103fd2a4049cebab2bf2f71 and proves the bridge from the frozen Foata representation.",
+        "domains": "Every positive size and all its permutations. The indicators are ℤ-valued and the signed differences retain their signs.",
+        "evidence": {
+          "audit_sha256": "30eb6f0aa439f30ad31dac0b7437c884e4866843dc02815a169f15be74d7c437",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17a6a2b94dfb65a8a1f1e98f0bdeaad7ab73de05ee312b416015b9fd781e726c"
+        },
+        "nonvacuity": "At N = 3 the permutation [1,3,2] has A = 1 and B = 0. The action sends it to [2,1,3], so its first fixed-point indicator is zero.",
+        "preparer": "site-publication-a6e4912e9e0187df8b01f65ad4260775bd15d766",
+        "reviewer": "site-review-3q_EoqY6O646h4EAwRTsYSylvFzJXLhIyJOPsoaYqm8",
+        "source_sha256": "cc92daf8e85261800a73295b34a17141d1289fd43f7b3e59c780d37829ec72ff",
+        "target_digest": "b11b28f227fcce4701320b4b9e1087437905de1efadb2424dd900bc0e3fbd54c"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "a6e4912e9e0187df8b01f65ad4260775bd15d766",
         "sha256": "cc92daf8e85261800a73295b34a17141d1289fd43f7b3e59c780d37829ec72ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b11b28f227fcce4701320b4b9e1087437905de1efadb2424dd900bc0e3fbd54c"
     }
   }
