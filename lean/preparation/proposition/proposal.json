@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ be an integer and let $\\pi\\in S_N$ be a permutation of $\\{1,\\ldots,N\\}$.",
+      "id": "positive-symmetric-groups",
+      "lean_fragment": "∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $A(\\pi)=[\\pi(1)=1]$ and $B(\\pi)=[\\pi(N)=N]$, where brackets denote integer-valued indicators.",
+      "id": "signed-fixed-point-indicators",
+      "lean_fragment": "def MaoFoaticRow7.fix {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (x : Fin (n + 1)) : ℤ :=\n  if p x = x then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Foata bijection $F$ writes each cycle with its largest element first, orders the cycles by increasing largest element, and erases the parentheses to obtain a permutation in one-line notation. Include singleton cycles. The inverse $F^{-1}$ starts a new cycle at each left-to-right maximum.",
+      "id": "canonical-foata-bijection",
+      "lean_fragment": "def MaoFoaticRow7.canonicalWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    List (Fin (n + 1)) :=\n  let maxima := Finset.univ.filter fun x => ∀ y, p.SameCycle x y → y ≤ x\n  (maxima.sort (· ≤ ·)).flatMap fun x => if p x = x then [x] else p.toList x\n\n/-- Read the concatenated cycles as a one-line permutation. -/\nnoncomputable def MaoFoaticRow7.foata {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  Function.invFun (fun w : Equiv.Perm (Fin (n + 1)) => List.ofFn fun i => w i)\n    (MaoFoaticRow7.canonicalWord p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In one-line notation let $C$ complement values by $a\\mapsto N+1-a$, let $R$ reverse positions, and let $I$ invert the permutation. Put $Q^2=C\\circ R$, $D=Q^2\\circ I$, and $\\tau=I\\circ F^{-1}\\circ D\\circ F$.",
+      "id": "rotated-inverse-then-inversion",
+      "lean_fragment": "def MaoFoaticRow7.rotate {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  (Fin.revPerm.trans p).trans Fin.revPerm\n\n/-- The action is Foata, rotated inverse, inverse Foata, and inversion, in that order. -/\nnoncomputable def MaoFoaticRow7.action {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  (Function.invFun (@MaoFoaticRow7.foata n) (MaoFoaticRow7.rotate (MaoFoaticRow7.foata p).symm)).symm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Table 4, row 7 proposes the telescoping function $f=A$ with mesicity constant $c=0$. Prove the following pointwise identity for every such $N$ and $\\pi$.\n\n$$\nA(\\pi)-B(\\pi)=A(\\pi)-A(\\tau(\\pi)).\n$$",
+      "id": "row-seven-pointwise-equation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),\n    MaoFoaticRow7.fix p 0 - MaoFoaticRow7.fix p (Fin.last n) =\n      MaoFoaticRow7.fix p 0 - MaoFoaticRow7.fix (MaoFoaticRow7.action p) 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a6e4912e9e0187df8b01f65ad4260775bd15d766",
+  "reading": {
+    "en": {
+      "contribution": "Table 4, row 7, specifies the first fixed-point indicator as a telescoping function for rotated inverse followed by inversion in the Foatic order. Lemma 5.23 implies the exact identity at every positive size.",
+      "credit": "Peter Mao proposed the row 7 function and proved the needed endpoint law in Foatic Homomesy, arXiv:2610.40882v1 (2026). TrureTuring contributors formalized the identity as MaoFoaticTableFour.table4_row7.",
+      "motivation": "Mao’s telescope method proves that the difference of the first and last fixed-point indicators has average zero along every orbit by identifying its pointwise differences.",
+      "statement": "Write $A(\\pi)=[\\pi(1)=1]$ and $B(\\pi)=[\\pi(N)=N]$, where brackets denote integer-valued indicators. The Foata bijection $F$ writes each cycle with its largest element first, orders the cycles by increasing largest element, and erases the parentheses to obtain a permutation in one-line notation. Include singleton cycles. The inverse $F^{-1}$ starts a new cycle at each left-to-right maximum.\n\nIn one-line notation let $C$ complement values by $a\\mapsto N+1-a$, let $R$ reverse positions, and let $I$ invert the permutation. Put $Q^2=C\\circ R$, $D=Q^2\\circ I$, and $\\tau=I\\circ F^{-1}\\circ D\\circ F$.\n\nTable 4, row 7 proposes the telescoping function $f=A$ with mesicity constant $c=0$. Prove the following pointwise identity for every such $N$ and $\\pi$.\n\n$$\nA(\\pi)-B(\\pi)=A(\\pi)-A(\\tau(\\pi)).\n$$",
+      "title": "Mao, Foatic Homomesy, Table 4 row 7 on rotated inverse–inversion"
+    },
+    "zh": {
+      "contribution": "表 4 第 7 行为 Foatic 旋转取逆与取逆作用指定首位不动点指示函数。引理 5.23 推出任意正整数规模下的逐点恒等式。",
+      "credit": "Peter Mao 在 2026 年的《Foatic Homomesy》（arXiv:2610.40882v1）中提出该函数并证明所需的端点等式。TrureTuring 贡献者以 MaoFoaticTableFour.table4_row7 验证逐点恒等式。",
+      "motivation": "Mao 的望远镜方法把首末不动点指示函数之差写成逐点差分，沿每条轨道求和即得平均值为零。",
+      "statement": "令 $A(\\pi)=[\\pi(1)=1]$、$B(\\pi)=[\\pi(N)=N]$，方括号表示整数值指示函数。Foata 双射 $F$ 把每个循环的最大元素放在该循环首位，按最大元素递增排列各循环，再去掉括号，得到单行记号的排列。其中包括单元素循环。逆映射 $F^{-1}$ 在单行记号中每个从左到右的新最大值处开启一个循环。\n\n设 $C$ 对单行记号中的值作补映射 $a\\mapsto N+1-a$，$R$ 反转位置次序，$I$ 取逆排列。令 $Q^2=C\\circ R$、$D=Q^2\\circ I$、$\\tau=I\\circ F^{-1}\\circ D\\circ F$。\n\n表 4 第 7 行提出望远镜函数 $f=A$，轨道平均常数为 $c=0$。证明对每个上述 $N$ 和 $\\pi$，下式逐点成立。\n\n$$\nA(\\pi)-B(\\pi)=A(\\pi)-A(\\tau(\\pi)).\n$$",
+      "title": "Mao《Foatic Homomesy》表 4 第 7 行的旋转取逆–取逆作用猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-195445-E6F8-MaoFoaticTable4Row7",
+  "review_scope": {
+    "boundary_cases": "At N = 1 the sole permutation fixes its only label. Both endpoint indicators are one, and both sides are zero.",
+    "correspondence": {
+      "conclusion": "The target states s(π) = A(π) − A(τ(π)) with s = A − B, τ = I ∘ F⁻¹ ∘ D ∘ F, and c = 0.",
+      "correspondence": "Fin endpoints 0 and Fin.last n encode the first and last paper labels. The individually verified Foata and inverse Foata definitions, rotations and inversions compose in the same order.",
+      "definitions": "Definitions 2.4 and 2.8–2.11 give canonical cycles, signed differences of indicators, the Foata bijection, dihedral maps and the order of the Foatic action.",
+      "hypotheses": "N is a positive integer and π is an arbitrary permutation of {1,…,N}. Lean writes N = n + 1.",
+      "reviewer": "site-review-3q_EoqY6O646h4EAwRTsYSylvFzJXLhIyJOPsoaYqm8",
+      "scope": "The registered proposition covers row 7’s displayed function f = A. The caption also proposes f = −B, which has its own verified proof. The general literature result justifying written-result is the first equality of Lemma 5.23.",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7, p. 36, Table 4, row 7. https://arxiv.org/html/2610.40882v1#S7.T4.3.8"
+    },
+    "dependencies": "The frozen target imports Mathlib. The tested solution imports the proof at pinned TrureTuring revision 0f32282effa807a75103fd2a4049cebab2bf2f71 and proves the bridge from the frozen Foata representation.",
+    "domains": "Every positive size and all its permutations. The indicators are ℤ-valued and the signed differences retain their signs.",
+    "nonvacuity": "At N = 3 the permutation [1,3,2] has A = 1 and B = 0. The action sends it to [2,1,3], so its first fixed-point indicator is zero.",
+    "preparer": "site-publication-a6e4912e9e0187df8b01f65ad4260775bd15d766",
+    "reviewer": "site-review-3q_EoqY6O646h4EAwRTsYSylvFzJXLhIyJOPsoaYqm8",
+    "source_sha256": "cc92daf8e85261800a73295b34a17141d1289fd43f7b3e59c780d37829ec72ff",
+    "target_digest": "b11b28f227fcce4701320b4b9e1087437905de1efadb2424dd900bc0e3fbd54c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "arXiv:2610.40882v1, §7, p. 36, Table 4, row 7 (D−I, f = fix₁, c = 0).",
+    "path": "README.md",
+    "prior_credit": "Peter Mao lists the main identity as a conjecture. In the same version, Lemma 5.23 proves that B(π) is the indicator that the first value of C(U(π)) is N, where U = F⁻¹ ∘ D ∘ F. This indicator equals A(U(π)) and equals A(I(U(π))) because inversion preserves fixed points. Substitution gives the row 7 identity. For the caption, Lemma 5.25 likewise gives A(π) = B(U(π)) = B(I(U(π))) since reversal puts the last value first. TrureTuring contributors formalized both complete identities as MaoFoaticTableFour.table4_row7 and MaoFoaticTableFour.table4_row7_alternate.",
+    "revision": "a6e4912e9e0187df8b01f65ad4260775bd15d766",
+    "sha256": "cc92daf8e85261800a73295b34a17141d1289fd43f7b3e59c780d37829ec72ff"
+  },
+  "source_digest": "cc92daf8e85261800a73295b34a17141d1289fd43f7b3e59c780d37829ec72ff",
+  "sources": {
+    "README.md": {
+      "sha256": "cc92daf8e85261800a73295b34a17141d1289fd43f7b3e59c780d37829ec72ff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A cycle starts at its maximum, with fixed points represented by singleton cycles. -/\ndef MaoFoaticRow7.canonicalWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    List (Fin (n + 1)) :=\n  let maxima := Finset.univ.filter fun x => ∀ y, p.SameCycle x y → y ≤ x\n  (maxima.sort (· ≤ ·)).flatMap fun x => if p x = x then [x] else p.toList x\n\n/-- Read the concatenated cycles as a one-line permutation. -/\nnoncomputable def MaoFoaticRow7.foata {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  Function.invFun (fun w : Equiv.Perm (Fin (n + 1)) => List.ofFn fun i => w i)\n    (MaoFoaticRow7.canonicalWord p)\n\n/-- Rotate a one-line permutation by reversing its positions and complementing its values. -/\ndef MaoFoaticRow7.rotate {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  (Fin.revPerm.trans p).trans Fin.revPerm\n\n/-- The action is Foata, rotated inverse, inverse Foata, and inversion, in that order. -/\nnoncomputable def MaoFoaticRow7.action {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  (Function.invFun (@MaoFoaticRow7.foata n) (MaoFoaticRow7.rotate (MaoFoaticRow7.foata p).symm)).symm\n\n/-- Integer-valued fixed-point indicator. Paper labels are Lean indices plus one. -/\ndef MaoFoaticRow7.fix {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (x : Fin (n + 1)) : ℤ :=\n  if p x = x then 1 else 0\n\n/-- Table 4, row 7. The telescoping function is the first fixed-point indicator. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),\n    MaoFoaticRow7.fix p 0 - MaoFoaticRow7.fix p (Fin.last n) =\n      MaoFoaticRow7.fix p 0 - MaoFoaticRow7.fix (MaoFoaticRow7.action p) 0\n",
+    "state": "preparing",
+    "target_digest": "b11b28f227fcce4701320b4b9e1087437905de1efadb2424dd900bc0e3fbd54c"
+  },
+  "target_id": "proposition"
+}
